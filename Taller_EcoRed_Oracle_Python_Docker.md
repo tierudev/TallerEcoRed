@@ -169,6 +169,8 @@ git clone https://github.com/adanbeltran/ecored-oracle.git
 cd ecored-oracle
 code .
 ```
+<img width="911" height="295" alt="image" src="https://github.com/user-attachments/assets/8e4308a1-1273-48ae-b22b-1f8a85a6239e" />
+
 
 ### Paso 2.2. Identificar los archivos
 
@@ -194,6 +196,8 @@ ecored-oracle/
 En la instancia de OCI, selecciona **Database connection**. En **TLS authentication**, selecciona **TLS** (no Mutual TLS). Copia la cadena completa del servicio `ecored_low` (o el servicio LOW mostrado por OCI), sin el nombre del alias ni el signo igual que lo separa del descriptor. Debe ser el descriptor que empieza por `(description=`. No necesitas descargar un wallet.
 
 ### Paso 3.2. Crear el archivo de variables de entorno
+<img width="1917" height="857" alt="image" src="https://github.com/user-attachments/assets/eeb09757-5ce4-44cd-b3e7-e440ebac7d9d" />
+
 
 ```powershell
 Copy-Item .env.example .env
@@ -216,6 +220,8 @@ Pega el descriptor TLS completo en una sola línea y sin comillas externas. Usa 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+<img width="910" height="545" alt="image" src="https://github.com/user-attachments/assets/411ed821-f9ef-4058-aea3-25fc0c9874db" />
+
 ```
 
 ### Paso 4.2. Ejecutar el backend
@@ -223,12 +229,14 @@ py -3.12 -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe app.py
 ```
+<img width="910" height="545" alt="image" src="https://github.com/user-attachments/assets/ad509bcf-c2cb-4be2-a412-5a7153dfd9c6" />
 
 Abre http://localhost:5000/api/estado. El resultado esperado es:
 
 ```json
 {"esquema":"ECORED","estado":"ok"}
 ```
+<img width="1858" height="783" alt="image" src="https://github.com/user-attachments/assets/81f1895a-d0c8-4f47-91a3-ce2f142ef138" />
 
 Si falla, verifica la IP autorizada, el estado Available, la cadena TLS y las credenciales.
 
@@ -244,6 +252,7 @@ Abre http://localhost:5000, utiliza el acceso simulado y registra:
 | Sector | Reciclaje |
 
 Pulsa **Guardar empresa**.
+<img width="1858" height="783" alt="image" src="https://github.com/user-attachments/assets/3829d037-760f-4b28-81ad-77afc0457b6a" />
 
 ### Paso 4.4. Registrar un material
 
@@ -258,6 +267,7 @@ En Materiales registra:
 | Ubicación | Bodega principal |
 
 Pulsa **Guardar publicación**.
+<img width="1858" height="783" alt="image" src="https://github.com/user-attachments/assets/b50b9169-1731-4d60-9f38-71dc543c2ab6" />
 
 ### Paso 4.5. Verificar la información en Oracle
 
@@ -267,6 +277,8 @@ En Database Actions, ingresa con ECORED y ejecuta:
 SELECT * FROM empresas;
 SELECT * FROM materiales;
 ```
+<img width="1377" height="837" alt="image" src="https://github.com/user-attachments/assets/5095258f-764b-4e75-a51f-1d23889cb5b8" />
+
 
 Comprueba la relación entre ambas tablas:
 
@@ -275,6 +287,8 @@ SELECT e.nombre, m.tipo_material, m.cantidad, m.unidad
 FROM empresas e
 JOIN materiales m ON e.id_empresa = m.id_empresa;
 ```
+<img width="952" height="675" alt="image" src="https://github.com/user-attachments/assets/ea624028-7ee0-41f6-ba6b-daf9af16bcef" />
+
 
 Detén el backend con `Ctrl+C`.
 
